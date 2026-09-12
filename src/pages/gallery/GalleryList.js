@@ -1,80 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ROUTES } from '../../routes/routeConfig';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import galleryService from '../../services/galleryService';
 
-const DEMO_ASSETS = [
-  {
-    id: '1',
-    name: 'genetic_sequence_abstract.jpg',
-    type: 'JPEG Image',
-    size: '2.4 MB',
-    dimensions: '4200 x 5600 px',
-    uploadedBy: 'James Sutherland (Admin)',
-    date: 'October 12, 2023',
-    gradient: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)',
-    icon: '🧬',
-  },
-  {
-    id: '2',
-    name: 'laboratory_equipment_microscope.jpg',
-    type: 'JPEG Image',
-    size: '4.1 MB',
-    dimensions: '3000 x 4000 px',
-    uploadedBy: 'Elena Moretti (Admin)',
-    date: 'October 10, 2023',
-    gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-    icon: '🔬',
-  },
-  {
-    id: '3',
-    name: 'anesthetic_drip_infusion.jpg',
-    type: 'JPEG Image',
-    size: '1.8 MB',
-    dimensions: '2400 x 3600 px',
-    uploadedBy: 'Dr. Sarah Jenkins',
-    date: 'October 08, 2023',
-    gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-    icon: '💧',
-  },
-  {
-    id: '4',
-    name: 'researchers_colleague_meeting.jpg',
-    type: 'JPEG Image',
-    size: '3.5 MB',
-    dimensions: '3800 x 2800 px',
-    uploadedBy: 'James Sutherland (Admin)',
-    date: 'October 05, 2023',
-    gradient: 'linear-gradient(135deg, #7c3aed 0%, #db2777 100%)',
-    icon: '👥',
-  },
-  {
-    id: '5',
-    name: 'clinical_center_building_exterior.jpg',
-    type: 'JPEG Image',
-    size: '5.2 MB',
-    dimensions: '6000 x 4000 px',
-    uploadedBy: 'Dr. Sarah Jenkins',
-    date: 'October 02, 2023',
-    gradient: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
-    icon: '🏢',
-  },
-  {
-    id: '6',
-    name: 'stethoscope_tablet_desk.jpg',
-    type: 'JPEG Image',
-    size: '2.1 MB',
-    dimensions: '3200 x 2400 px',
-    uploadedBy: 'Elena Moretti (Admin)',
-    date: 'September 28, 2023',
-    gradient: 'linear-gradient(135deg, #4b5563 0%, #1f2937 100%)',
-    icon: '🩺',
-  },
-];
-
-
 const GalleryList = () => {
-  const navigate = useNavigate();
   const fileInputRef = useRef(null);
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('Images');
@@ -85,7 +12,7 @@ const GalleryList = () => {
 
   const tabs = ['Images', 'Videos', 'Documents', 'Logos'];
 
-  const fetchAssets = async () => {
+  const fetchAssets = useCallback(async () => {
     setLoading(true);
     try {
       // Map activeTab to category query parameter
@@ -101,11 +28,11 @@ const GalleryList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, activeTab]);
 
   useEffect(() => {
     fetchAssets();
-  }, [search, activeTab]);
+  }, [fetchAssets]);
 
   const handleUploadClick = () => {
     if (fileInputRef.current) {

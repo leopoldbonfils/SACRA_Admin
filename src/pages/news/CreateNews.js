@@ -8,7 +8,7 @@ const CreateNews = () => {
   const [title, setTitle] = useState('Breakthroughs in Obstetric Anesthesia Safety: A 2024 Retrospective');
   const [category, setCategory] = useState('Member News');
   const [author, setAuthor] = useState('Dr. Sarah Jenkins');
-  const [status, setStatus] = useState('Draft');
+  const status = 'Draft';
   const [seoTitle, setSeoTitle] = useState('Anesthesia Breakthroughs 2024 | S');
   const [metaDesc, setMetaDesc] = useState('Explore the latest collaborative findings in obstetric anesthesia safety protocols.');
   const [slug, setSlug] = useState('breakthroughs-obstetric-anesthesia-2024');

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Button from '../common/Button';
 
 /**
  * PageHeader – title, subtitle, breadcrumb and optional action buttons.

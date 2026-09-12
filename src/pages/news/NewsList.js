@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PageHeader from '../../components/layout/PageHeader';
 import { ROUTES, buildPath } from '../../routes/routeConfig';
 import newsService from '../../services/newsService';
 
@@ -72,19 +71,19 @@ const NewsList = () => {
   const categories = ['All Categories', 'Research', 'Events', 'Clinical Updates', 'Announcements'];
   const statuses   = ['All', 'Published', 'Draft', 'Scheduled', 'Archived'];
 
-  const fetchArticles = async () => {
-    setLoading(true);
-    try {
-      const data = await newsService.getAll({ search, category, status });
-      setArticles(data);
-    } catch (err) {
-      console.error('Failed to fetch articles:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchArticles = async () => {
+      setLoading(true);
+      try {
+        const data = await newsService.getAll({ search, category, status });
+        setArticles(data);
+      } catch (err) {
+        console.error('Failed to fetch articles:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchArticles();
   }, [search, category, status]);
 

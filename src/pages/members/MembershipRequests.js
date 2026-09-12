@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const DEMO_APPLICANTS = [
   {
@@ -57,7 +56,6 @@ const DEMO_APPLICANTS = [
 ];
 
 const MembershipRequests = () => {
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState('All Applications');
   const [selected, setSelected] = useState([]);
 

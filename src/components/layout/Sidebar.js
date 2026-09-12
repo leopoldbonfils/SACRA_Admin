@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import React from 'react';
+import { NavLink } from 'react-router-dom';
 import { sidebarMenu } from '../../data/sidebarMenu';
 import useAuth from '../../hooks/useAuth';
 
@@ -8,7 +8,6 @@ import useAuth from '../../hooks/useAuth';
  * Accepts `collapsed` and `onToggle` props from DashboardLayout.
  */
 const Sidebar = ({ collapsed, onToggle, mobileOpen, onMobileClose }) => {
-  const location = useLocation();
   const { user }  = useAuth();
 
   return (
